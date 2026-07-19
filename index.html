@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENZO SHOP - Free Fire Market</title>
+    <!-- Google Fonts & FontAwesome İkonları -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #090615;
+            --bg-card: #130d2a;
+            --primary-purple: #8a2be2;
+            --neon-magenta: #ff007f;
+            --neon-cyan: #00ffff;
+            --text-main: #e2dbf0;
+            --white: #ffffff;
+            --success-green: #39ff14;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: radial-gradient(circle at 50% 0%, #25134a 0%, var(--bg-dark) 70%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Üst Menü / Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(19, 13, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-purple);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 25px rgba(138, 43, 226, 0.2);
+        }
+
+        .logo-area h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 0 0 10px var(--primary-purple), 0 0 20px var(--neon-magenta);
+            letter-spacing: 2px;
+        }
+
+        .developer-tag {
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Ana Konteyner Düzeni */
+        .main-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 992px) {
+            .main-container {
+                grid-template-columns: 380px 1fr;
+            }
+        }
+
+        /* İlan Form Alanı Tasarımı */
+        .form-wrapper {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            height: fit-content;
+        }
+
+        .form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--neon-magenta));
+        }
+
+        .form-wrapper h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-wrapper h3 i { color: var(--neon-magenta); }
+
+        .input-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.85rem;
+            color: #bfaed4;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-box input, .input-box textarea, .input-box select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(9, 6, 21, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            color: var(--white);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-box input:focus, .input-box textarea:focus, .input-box select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .social-media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-glow {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, #5d1ba9 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px var(--primary-purple), 0 0 10px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* İlan Kartları Vitrini */
+        .market-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .market-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .item-card {
+            background-color: var(--bg-card);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-purple);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.25);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background-color: #000;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .price-badge {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(9, 6, 21, 0.85);
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: var(--success-green);
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid var(--success-green);
+            text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #ccc4dc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* İlan İçi Sosyal İletişim Butonları */
+        .social-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .contact-pill {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.05);
+        }
+        .contact-pill.ig { background: #e1306c; }
+        .contact-pill.tt { background: #000000; border: 1px solid #333; }
+        .contact-pill.dc { background: #5865f2; }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action-dm {
+            width: 100%;
+            padding: 10px;
+            background-color: transparent;
+            border: 2px solid var(--primary-purple);
+            color: var(--white);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action-dm:hover {
+            background-color: var(--primary-purple);
+            box-shadow: 0 0 15px var(--primary-purple);
+        }
+
+        /* TIKTOK STYLE CANLI MESAJ KUTUSU */
+        .chat-panel {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 350px;
+            height: 450px;
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            border: 2px solid var(--primary-purple);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chat-top-bar {
+            background-color: rgba(9, 6, 21, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .chat-top-bar h4 {
+            color: var(--white);
+            font-size: 0.95rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .chat-close-btn {
+            background: none;
+            border: none;
+            color: var(--neon-magenta);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .chat-logs {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: rgba(9, 6, 21, 0.3);
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .bubble.outgoing {
+            background: linear-gradient(135deg, var(--primary-purple), #5d1ba9);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .bubble.incoming {
+            background-color: #251e3e;
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .chat-footer-bar {
+            padding: 12px;
+            background-color: rgba(9, 6, 21, 0.9);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-footer-bar input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 25px;
+            color: var(--white);
+            outline: none;
+        }
+
+        .btn-chat-send {
+            background-color: var(--neon-cyan);
+            color: var(--bg-dark);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-chat-send:hover {
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <nav>
+        <div class="logo-area">
+            <h1>LENZO SHOP</h1>
+        </div>
+        <div class="developer-tag">
+            <i class="fa-solid fa-code"></i> developed by luzyffx
+        </div>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- Sol Panel: İlan Formu -->
+        <div class="form-wrapper">
+            <h3><i class="fa-solid fa-circle-plus"></i> Hesap İlanı Ver</h3>
+            <form id="marketForm">
+                <div class="input-box">
+                    <label for="sellerName">Kullanıcı Adınız (Pazardaki İsminiz)</label>
+                    <input type="text" id="sellerName" placeholder="Örn: LuzyFF" required>
+                </div>
+                <div class="input-box">
+                    <label for="accountImg">Hesap Ekran Görüntüsü Linki (URL)</label>
+                    <input type="url" id="accountImg" placeholder="https://i.hizliresim.com/..." required>
+                </div>
+                <div class="input-box">
+                    <label for="accountPrice">Satış Fiyatı</label>
+                    <input type="text" id="accountPrice" placeholder="Örn: 750 TL veya 2500 Elmas" required>
+                </div>
+                <div class="input-box">
+                    <label for="accountDesc">Hesap Özellikleri ve Detaylar</label>
+                    <textarea id="accountDesc" rows="3" placeholder="Evrimli silahlar, setler vb..." required></textarea>
+                </div>
+                
+                <!-- İletişim Hesapları Ekranı -->
+                <div class="input-box">
+                    <label>İletişim Adresleriniz (İsteğe Bağlı)</label>
+                    <div class="social-media-grid">
+                        <input type="text" id="socialIg" placeholder="Instagram (Kullanıcı Adı)">
+                        <input type="text" id="socialTt" placeholder="TikTok (Kullanıcı Adı)">
+                    </div>
+                    <input type="text" id="socialDc" placeholder="Discord Adresi (Örn: luzy#0001)" style="margin-top: 10px;">
+                </div>
+
+                <button type="submit" class="btn-glow">Pazara Canlı Gönder</button>
+            </form>
+        </div>
+
+        <!-- Sağ Panel: Gerçek Zamanlı Pazar Havuzu -->
+        <div class="market-grid" id="marketFeed">
+            <!-- Canlı İlanlar Firebase Veritabanından Buraya Yüklenecek -->
+        </div>
+
+    </div>
+
+    <!-- TIKTOK STİLİ ANLIK DM KUTUSU -->
+    <div class="chat-panel" id="chatBox">
+        <div class="chat-top-bar">
+            <h4 id="chatTitle"><i class="fa-regular fa-comment-dots"></i> Canlı DM</h4>
+            <button class="chat-close-btn" onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-logs" id="chatMessages"></div>
+        <div class="chat-footer-bar">
+            <input type="text" id="chatInput" placeholder="Mesajınızı gönderin...">
+            <button class="btn-chat-send" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Firebase Canlı Veritabanı Modülleri -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // =========================================================================
+        // GERÇEK ÇALIŞMASI İÇİN BURAYA KENDİ FİREBASE PROJE BİLGİLERİNİ YAPIŞTIRMALISIN
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "KENDİ_API_KEYİNİZ",
+            authDomain: "PROJE_ADINIZ.firebaseapp.com",
+            projectId: "PROJE_ADINIZ",
+            storageBucket: "PROJE_ADINIZ.appspot.com",
+            messagingSenderId: "SENDER_ID",
+            appId: "APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Kimlik atama
+        if(!localStorage.getItem('my_username')) {
+            localStorage.setItem('my_username', 'Oyuncu_' + Math.floor(Math.random() * 8999 + 1000));
+        }
+        const myUser = localStorage.getItem('my_username');
+        window.currentReceiver = "";
+        
+        // 1. GERÇEK ZAMANLI PAZAR AKIŞI
+        const qListings = query(collection(db, "lenzo_listings"), orderBy("createdAt", "desc"));
+        onSnapshot(qListings, (snapshot) => {
+            const feed = document.getElementById('marketFeed');
+            feed.innerHTML = "";
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                
+                // Sosyal medya kontrolleri
+                let socialHTML = "";
+                if(data.ig) socialHTML += `<a href="https://instagram.com/${data.ig}" target="_blank" class="contact-pill ig"><i class="fa-brands fa-instagram"></i> @${data.ig}</a>`;
+                if(data.tt) socialHTML += `<a href="https://tiktok.com/@${data.tt}" target="_blank" class="contact-pill tt"><i class="fa-brands fa-tiktok"></i> @${data.tt}</a>`;
+                if(data.dc) socialHTML += `<span class="contact-pill dc"><i class="fa-brands fa-discord"></i> ${data.dc}</span>`;
+
+                feed.innerHTML += `
+                    <div class="item-card">
+                        <div class="image-container">
+                            <img src="${data.img}" class="item-img" onerror="this.src='https://via.placeholder.com/500x230/130d2a/ffffff?text=Resim+Yüklenemedi'">
+                            <div class="price-badge">${data.price}</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="seller-info">
+                                <i class="fa-solid fa-user-shield"></i> @${data.seller}
+                            </div>
+                            <p class="item-description">${data.desc}</p>
+                            
+                            ${socialHTML ? `<div class="social-contacts">${socialHTML}</div>` : ''}
+
+                            <div class="card-actions">
+                                <button class="btn-action-dm" onclick="initChat('${data.seller}')">
+                                    <i class="fa-regular fa-paper-plane"></i> TikTok Tarzı DM At
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        // 2. YENİ İLAN YÜKLEME SİSTEMİ
+        document.getElementById('marketForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const seller = document.getElementById('sellerName').value;
+            localStorage.setItem('my_username', seller);
+            
+            await addDoc(collection(db, "lenzo_listings"), {
+                seller: seller,
+                img: document.getElementById('accountImg').value,
+                price: document.getElementById('accountPrice').value,
+                desc: document.getElementById('accountDesc').value,
+                ig: document.getElementById('socialIg').value || "",
+                tt: document.getElementById('socialTt').value || "",
+                dc: document.getElementById('socialDc').value || "",
+                createdAt: new Date()
+            });
+            this.reset();
+        });
+
+        // 3. CANLI MESAJ KUTUSUNU BAĞLAMA
+        window.initChat = function(receiver) {
+            window.currentReceiver = receiver;
+            document.getElementById('chatTitle').innerHTML = `<i class="fa-regular fa-comment-dots"></i> DM: @${receiver}`;
+            document.getElementById('chatBox').style.display = 'flex';
+            
+            const qMessages = query(collection(db, "lenzo_messages"), orderBy("timestamp", "asc"));
+            onSnapshot(qMessages, (snapshot) => {
+                const msgBox = document.getElementById('chatMessages');
+                msgBox.innerHTML = "";
+                snapshot.forEach((doc) => {
+                    const msg = doc.data();
+                    if ((msg.sender === localStorage.getItem('my_username') && msg.receiver === receiver) || (msg.sender === receiver && msg.receiver === localStorage.getItem('my_username'))) {
+                        const type = msg.sender === localStorage.getItem('my_username') ? 'outgoing' : 'incoming';
+                        msgBox.innerHTML += `<div class="bubble ${type}">${msg.text}</div>`;
+                    }
+                });
+                msgBox.scrollTop = msgBox.scrollHeight;
+            });
+        };
+
+        // 4. CANLI MESAJ GÖNDERME
+        window.sendMessage = async function() {
+            const input = document.getElementById('chatInput');
+            if(!input.value.trim() || !window.currentReceiver) return;
+
+            await addDoc(collection(db, "lenzo_messages"), {
+                sender: localStorage.getItem('my_username'),
+                receiver: window.currentReceiver,
+                text: input.value,
+                timestamp: new Date()
+            });
+            input.value = "";
+        };
+
+        window.closeChat = function() {
+            document.getElementById('chatBox').style.display = 'none';
+        };
+    </script>
+</body>
+</html>
